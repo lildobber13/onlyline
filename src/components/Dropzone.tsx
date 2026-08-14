@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/Primitives';
-import { makeSample } from '@/lib/samples';
+import sample1 from '@/assets/sample-1.jpg';
+import sample2 from '@/assets/sample-2.jpg';
+import sample3 from '@/assets/sample-3.jpg';
+import sample4 from '@/assets/sample-4.jpg';
+
+const SAMPLES: { src: string; label: string }[] = [
+  { src: sample1, label: 'Portrait of a woman with curly dark hair' },
+  { src: sample2, label: 'Portrait of an older man with glasses' },
+  { src: sample3, label: 'Portrait of a young man with short hair' },
+  { src: sample4, label: 'Portrait of a woman with long blonde hair' },
+];
 
 interface DropzoneProps {
   onFile: (f: File | null | undefined) => void;
@@ -11,11 +21,7 @@ interface DropzoneProps {
 export function Dropzone({ onFile, onSample, onCamera }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
-  const [samples, setSamples] = useState<HTMLCanvasElement[]>([]);
 
-  useEffect(() => {
-    setSamples([1, 2, 3, 4].map(makeSample));
-  }, []);
 
   // paste-from-clipboard, which is how most people move a headshot around
   useEffect(() => {
@@ -84,16 +90,17 @@ export function Dropzone({ onFile, onSample, onCamera }: DropzoneProps) {
       <div className="mt-[26px]">
         <div className="text-xs text-ink-3 mb-[11px]">No photo handy? Try a sample</div>
         <div className="flex gap-2.5 justify-center flex-wrap">
-          {samples.map((cv, i) => (
+          {SAMPLES.map((s, i) => (
             <button
               key={i}
-              title={`Sample portrait ${i + 1}`}
-              onClick={() => onSample(cv.toDataURL('image/png'))}
+              title={s.label}
+              onClick={() => onSample(s.src)}
               className="w-[62px] h-[62px] rounded-[14px] overflow-hidden border border-line bg-surface transition-all duration-150 ease-smooth hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
             >
-              <img src={cv.toDataURL('image/png')} alt="" className="w-full h-full object-cover" />
+              <img src={s.src} alt={s.label} loading="lazy" width={62} height={62} className="w-full h-full object-cover" />
             </button>
           ))}
+
         </div>
       </div>
 
