@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/Primitives';
-import { makeSample } from '@/lib/samples';
+import sample1 from '@/assets/sample-1.jpg';
+import sample2 from '@/assets/sample-2.jpg';
+import sample3 from '@/assets/sample-3.jpg';
+import sample4 from '@/assets/sample-4.jpg';
+
+const SAMPLES: { src: string; label: string }[] = [
+  { src: sample1, label: 'Portrait of a woman with curly dark hair' },
+  { src: sample2, label: 'Portrait of an older man with glasses' },
+  { src: sample3, label: 'Portrait of a young man with short hair' },
+  { src: sample4, label: 'Portrait of a woman with long blonde hair' },
+];
 
 interface DropzoneProps {
   onFile: (f: File | null | undefined) => void;
@@ -11,11 +21,7 @@ interface DropzoneProps {
 export function Dropzone({ onFile, onSample, onCamera }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
-  const [samples, setSamples] = useState<HTMLCanvasElement[]>([]);
 
-  useEffect(() => {
-    setSamples([1, 2, 3, 4].map(makeSample));
-  }, []);
 
   // paste-from-clipboard, which is how most people move a headshot around
   useEffect(() => {
