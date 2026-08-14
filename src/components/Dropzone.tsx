@@ -90,16 +90,17 @@ export function Dropzone({ onFile, onSample, onCamera }: DropzoneProps) {
       <div className="mt-[26px]">
         <div className="text-xs text-ink-3 mb-[11px]">No photo handy? Try a sample</div>
         <div className="flex gap-2.5 justify-center flex-wrap">
-          {samples.map((cv, i) => (
+          {SAMPLES.map((s, i) => (
             <button
               key={i}
-              title={`Sample portrait ${i + 1}`}
-              onClick={() => onSample(cv.toDataURL('image/png'))}
+              title={s.label}
+              onClick={() => onSample(s.src)}
               className="w-[62px] h-[62px] rounded-[14px] overflow-hidden border border-line bg-surface transition-all duration-150 ease-smooth hover:-translate-y-0.5 hover:border-accent hover:shadow-sm"
             >
-              <img src={cv.toDataURL('image/png')} alt="" className="w-full h-full object-cover" />
+              <img src={s.src} alt={s.label} loading="lazy" width={62} height={62} className="w-full h-full object-cover" />
             </button>
           ))}
+
         </div>
       </div>
 
