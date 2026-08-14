@@ -176,7 +176,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="flex items-center justify-between mb-[13px]">
-      <span className="text-[11px] font-semibold tracking-[.07em] uppercase text-ink-3">{children}</span>
+      <h2 className="text-[11px] font-semibold tracking-[.07em] uppercase text-ink-3">{children}</h2>
       {action}
     </div>
   );
