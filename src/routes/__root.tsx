@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Turn a photo into a single continuous line drawing. Everything runs in your browser.",
       },
-      { property: "og:title", content: "Onlyline" },
+      { property: "og:title", content: "Onlyline — Continuous line portraits from photos" },
       {
         property: "og:description",
         content:
