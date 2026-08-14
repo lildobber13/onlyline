@@ -2,8 +2,12 @@ import type { Config } from 'tailwindcss';
 
 /**
  * Palette: Notion's neutrals, with Baja Blast teal as the single accent.
- * Every value is also exposed as a CSS variable in index.css so components
+ * Every value is also exposed as a CSS variable in src/styles.css so components
  * can reach for either `bg-surface` or `var(--surface)`.
+ *
+ * Note: this project compiles Tailwind v4 (CSS-first config), so the live
+ * source of truth for these tokens is the @theme block in src/styles.css.
+ * This file is kept for reference only.
  */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
