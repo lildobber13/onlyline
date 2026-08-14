@@ -40,6 +40,7 @@ function Index() {
 
   return (
     <>
+      <h1 className="sr-only">Onlyline — photo to continuous line art generator</h1>
       <header className="sticky top-0 z-[60] flex items-center gap-3 px-5 h-14 bg-white/[.82] backdrop-blur-xl backdrop-saturate-[180%] border-b border-line">
         <div className="flex items-center gap-[9px] font-semibold tracking-[-.02em] text-[15.5px]">
           <span className="w-6 h-6 rounded-[7px] bg-ink grid place-items-center shrink-0 shadow-[0_1px_2px_rgba(15,15,15,.18)]">
