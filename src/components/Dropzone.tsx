@@ -32,9 +32,9 @@ export function Dropzone({ onFile, onSample, onCamera }: DropzoneProps) {
 
   return (
     <section className="max-w-[560px] w-full text-center pt-6 mx-auto">
-      <h1 className="text-[38px] leading-[1.14] font-bold tracking-[-.035em] mb-3 max-md:text-[30px]">
+      <h2 className="text-[38px] leading-[1.14] font-bold tracking-[-.035em] mb-3 max-md:text-[30px]">
         Turn a photo into <span className="text-accent-700">one continuous line</span>.
-      </h1>
+      </h2>
       <p className="text-ink-2 text-base max-w-[440px] mx-auto mb-[26px]">
         Upload a headshot and watch it get drawn, start to finish, without the pen ever lifting.
       </p>
